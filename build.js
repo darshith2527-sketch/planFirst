@@ -18,6 +18,18 @@ await build({
   define: { __FLAGSMITH_KEY__: JSON.stringify(clientKey) },
   logLevel: 'warning',
 });
-for (const f of ['index.html', 'demo.html', 'install.html', 'results.html', 'results.json', 'site.css']) copyFileSync(f, `dist/${f}`);
+// Generic SDK and the owner tools: separate bundles, so dist/planfirst.js stays exactly as before.
+// These pages take the key from the page or the owner, so nothing is baked in.
+await build({
+  entryPoints: { 'planfirst-sdk': 'src/sdk-entry.js', setup: 'src/setup.js', check: 'src/check.js' },
+  outdir: 'dist',
+  bundle: true,
+  format: 'esm',
+  target: 'es2022',
+  minify: true,
+  sourcemap: true,
+  logLevel: 'warning',
+});
+for (const f of ['index.html', 'demo.html', 'install.html', 'results.html', 'results.json', 'setup.html', 'check.html', 'site.css']) copyFileSync(f, `dist/${f}`);
 
 console.log(`dist/ built (${target})`);

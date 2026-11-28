@@ -3,6 +3,10 @@
 ## Unreleased (2026-11-28)
 
 ### Added
+- Generic SDK `dist/planfirst-sdk.js` (`window.PlanFirst`): any flag and versions via `data-flags`, `data-pf-variant` elements, `data-pf-track` clicks; same 3 s fallback and once-per-visitor rule.
+- `setup.html` wizard that writes the Flagsmith steps and a snippet; `check.html` key checker and two-version stats (rates, lift, 95% range, p-value, verdict).
+- `src/stats.js` and unit tests for the SDK and stats (11 in total).
+- Docs: `docs/ARCHITECTURE.md`, `SECURITY.md`, `PRODUCT_SPEC.md`, `IMPLEMENTATION_PLAN.md`.
 - Product-style site: shared `site.css`, new home page, `install.html` setup guide (snippet or SDK), plain-words key on `results.html`.
 - `data-flagsmith-key` on the script tag sets the key; empty, `THEIR_KEY`, or a missing key on another origin falls back to Starter with no Flagsmith calls.
 - e2e tests for the snippet key and the placeholder, and CSP on `install.html` (10 in total, including another origin with no key).

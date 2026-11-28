@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.flagsmith.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Set up a test · PlanFirst</title>
+  <meta name="description" content="Name your flag, versions and goal event, and get the exact Flagsmith steps and a ready-to-paste PlanFirst snippet." />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Plan<span>First</span></a>
+    <nav><a href="./demo.html">Demo</a><a href="./install.html">Install</a><a href="./setup.html" aria-current="page">Set up</a><a href="./check.html">Check</a><a href="./results.html">Results</a></nav>
+  </header>
+
+  <main class="narrow">
+    <h1>Set up any A/B test</h1>
+    <p class="lead">Not just pricing: test a headline, a button, a whole section. Fill in three names and copy what you get.</p>
+
+    <div class="box">
+      <p><label>Flag name<br><input id="flag" value="hero_text" autocomplete="off" /></label></p>
+      <p><label>Versions (comma-separated, first one is the safe default)<br><input id="variants" value="a,b" autocomplete="off" /></label></p>
+      <p><label>Goal event (what counts as a win)<br><input id="event" value="signup_click" autocomplete="off" /></label></p>
+      <p id="error" class="note" hidden></p>
+    </div>
+
+    <h2>1. In Flagsmith</h2>
+    <ol id="steps"></ol>
+
+    <h2>2. On your page</h2>
+    <p class="muted">Replace <code>THEIR_KEY</code> with your <strong>client-side</strong> key. Each version starts <code>hidden</code>; PlanFirst shows the right one. If Flagsmith doesn’t answer in 3 seconds, the first version shows and nothing is recorded.</p>
+<pre><code id="snippet"></code></pre>
+    <p class="muted">Custom code instead? <code>await PlanFirst.ready; PlanFirst.variant('<span id="flag2"></span>')</code> and <code>PlanFirst.track('<span id="event2"></span>')</code>.</p>
+
+    <h2>3. Check it</h2>
+    <p><a class="btn primary" href="./check.html">Check my setup</a></p>
+  </main>
+
+  <footer>PlanFirst · built with <a href="https://www.flagsmith.com/" rel="noopener">Flagsmith</a> for the WeMakeDevs × Flagsmith hackathon.</footer>
+  <script type="module" src="./setup.js"></script>
+</body>
+</html>

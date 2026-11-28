@@ -31,3 +31,22 @@ export function claimConversion(storage) {
   storage.setItem(CONVERTED_KEY, '1');
   return true;
 }
+
+// ---- Generic helpers for the PlanFirst SDK (any flag, any variants, any event) ----
+
+/** Returns `value` when it is one of `variants` (or any non-empty string when no list is given), else `fallback`. */
+export function pickVariant(value, variants, fallback) {
+  if (typeof value !== 'string' || value === '') return fallback;
+  if (Array.isArray(variants) && variants.length) return variants.includes(value) ? value : fallback;
+  return value;
+}
+
+/** Claims a one-time action (e.g. one conversion per visitor per event). True the first time only. */
+export function claimOnce(storage, key) {
+  if (storage.getItem(key)) return false;
+  storage.setItem(key, '1');
+  return true;
+}
+
+/** Flag, variant and event names the setup tools accept: letters, digits, underscore, dash. */
+export const NAME_RE = /^[A-Za-z0-9_-]{1,64}$/;
