@@ -5,8 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.flagsmith.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Install PlanFirst · A/B test your pricing page with Flagsmith</title>
-  <meta name="description" content="Add PlanFirst to your pricing page in three steps: set up a free Flagsmith flag, paste one snippet (or use the Flagsmith SDK in React), then read the results and roll out the winner." />
+  <meta name="description" content="A beginner-friendly guide to adding PlanFirst to your pricing page: set up a free Flagsmith flag, paste one snippet (or use the Flagsmith SDK in React), test it, then read the results and roll out the winner." />
   <link rel="stylesheet" href="./site.css" />
+  <style>
+    .glossary { display: grid; gap: var(--s3); margin: var(--s4) 0; }
+    .glossary div { border-left: 2px solid var(--line); padding-left: var(--s3); }
+    .glossary dt { font-weight: 600; color: var(--ink); }
+    .glossary dd { margin: 0; color: var(--text-2); }
+    .guide ol > li { margin-bottom: var(--s3); }
+    .guide ol > li > p { margin: var(--s1) 0 0; color: var(--text-2); }
+    .see { color: var(--text-2); font-size: .9375rem; }
+    .see::before { content: "You should see: "; font-weight: 600; color: var(--ink); }
+    .toc { columns: 2 12rem; padding-left: 1.25rem; }
+    details.fix { max-width: none; margin: var(--s3) 0 0; }
+  </style>
 </head>
 <body>
   <header class="top">
@@ -14,33 +26,84 @@
     <nav><a href="./demo.html">Demo</a><a href="./install.html" aria-current="page">Install</a><a href="./setup.html">Set up</a><a href="./check.html">Check</a><a href="./results.html">Results</a></nav>
   </header>
 
-  <main class="narrow">
+  <main class="narrow guide">
     <h1>Install PlanFirst</h1>
-    <p class="lead">Three steps, about 15 minutes. You need a free Flagsmith account and access to your pricing page’s code.</p>
+    <p class="lead">A step-by-step guide written for first-timers. No experience with A/B testing or Flagsmith needed. Set aside about 15 minutes.</p>
 
-    <h2>1. Set up Flagsmith</h2>
-    <ol>
-      <li>Create a free account at <a href="https://www.flagsmith.com/" rel="noopener">flagsmith.com</a> and a project.</li>
-      <li>Create a feature called <code>default_plan</code>. Make it <strong>multivariate</strong> with two values, <code>starter</code> and <code>pro</code>, split 50 / 50.</li>
-      <li>Create a metric that counts the event <code>plan_upgrade_click</code>, and start an experiment on <code>default_plan</code> with that metric.</li>
-      <li>Open <em>SDK Keys</em> for your environment and copy the <strong>client-side</strong> key. It is safe to put in a web page.</li>
+    <p><strong>What you’ll end up with:</strong> half of your visitors see “Starter” marked as the recommended plan, the other half see “Pro”. Flagsmith counts how many people in each group click “Upgrade”, so you can see which version brings in more upgrades.</p>
+
+    <ol class="toc">
+      <li><a href="#before">Before you start</a></li>
+      <li><a href="#words">Words you’ll see</a></li>
+      <li><a href="#flagsmith">Set up Flagsmith</a></li>
+      <li><a href="#add">Add it to your page</a></li>
+      <li><a href="#test">Check that it works</a></li>
+      <li><a href="#results">Read the results</a></li>
+      <li><a href="#help">If something goes wrong</a></li>
     </ol>
-    <p class="note">Names are case-sensitive. If the flag value is anything other than <code>starter</code> or <code>pro</code>, visitors silently see Starter.</p>
 
-    <h2>2. Add it to your pricing page</h2>
+    <h2 id="before">Before you start</h2>
     <div class="box">
-      <h3>Option A · Paste a snippet <span class="tag">no build step</span></h3>
-      <p class="muted">Put this where your pricing cards should appear. Replace <code>THEIR_KEY</code> with your client key. It shows PlanFirst’s sample Free / Starter / Pro cards, so it suits a quick test or a simple site.</p>
+      <h3>You need <span class="tag">checklist</span></h3>
+      <ul>
+        <li>An email address to sign up for a free Flagsmith account.</li>
+        <li>A way to edit your pricing page’s HTML. That could be your code editor, or a “custom HTML” / “embed code” block in a site builder.</li>
+        <li>A web browser. That’s it: no server, no database, no payment.</li>
+      </ul>
+    </div>
+    <p class="muted">Not ready to touch your own site yet? Open the <a href="./demo.html">demo</a> to see what visitors will see.</p>
+
+    <h2 id="words">Words you’ll see</h2>
+    <dl class="glossary">
+      <div><dt>A/B test (experiment)</dt><dd>Showing two versions of something to different visitors and counting which one does better.</dd></div>
+      <div><dt>Feature flag</dt><dd>A named setting stored in Flagsmith that your page reads when it loads. Here it’s called <code>default_plan</code>.</dd></div>
+      <div><dt>Variation (value)</dt><dd>One of the versions a flag can hand out. Ours are <code>starter</code> and <code>pro</code>.</dd></div>
+      <div><dt>Event</dt><dd>A named thing a visitor did, sent to Flagsmith. Ours is <code>plan_upgrade_click</code>.</dd></div>
+      <div><dt>Client-side key</dt><dd>A public ID for your Flagsmith environment. It only lets a page <em>read</em> flags, so it is safe to put in a web page.</dd></div>
+    </dl>
+
+    <h2 id="flagsmith">Step 1 · Set up Flagsmith</h2>
+    <p class="muted">Flagsmith’s screens change from time to time, so a button may be labelled slightly differently from what’s written here. Look for the closest match.</p>
+    <ol>
+      <li><strong>Sign up.</strong> Go to <a href="https://www.flagsmith.com/" rel="noopener">flagsmith.com</a> and create a free account.
+        <p>Flagsmith asks you to create an <em>organisation</em> and a <em>project</em>. Name them anything, for example “My company” and “Pricing page”.</p>
+        <p class="see">a project with environments such as “Development” and “Production”. Use the same environment for every step below.</p></li>
+      <li><strong>Create the flag.</strong> Open <em>Features</em> and click <em>Create feature</em>.
+        <p>Type the name exactly: <code>default_plan</code> (all lowercase, with an underscore).</p></li>
+      <li><strong>Give it two versions.</strong> In the same form, choose <strong>multivariate</strong> (it may be shown as “add variations”).
+        <p>Set the main value to <code>starter</code>. Add one variation with the value <code>pro</code> and give it <strong>50%</strong>. That leaves the other 50% on <code>starter</code>.</p>
+        <p>Make sure the feature is switched <strong>on</strong> for your environment, then save.</p>
+        <p class="see"><code>default_plan</code> in your feature list, with two values and a 50 / 50 split.</p></li>
+      <li><strong>Tell Flagsmith what to count.</strong> Create a <em>metric</em> based on the event <code>plan_upgrade_click</code>.
+        <p>Then start an <em>experiment</em> on <code>default_plan</code> that uses that metric. This is what puts visitors and upgrades side by side for each version.</p></li>
+      <li><strong>Copy your key.</strong> Open <em>SDK Keys</em> (sometimes under <em>Settings</em> for the environment) and copy the <strong>client-side</strong> key.
+        <p class="see">a short string of letters and numbers. Keep it handy for Step 2.</p></li>
+    </ol>
+    <p class="note">Never use a <strong>server-side</strong> or <strong>admin / API</strong> key in your page. Those are secret. Only the client-side key goes into HTML.</p>
+    <p class="note">Names are case-sensitive. <code>Default_Plan</code> or <code>Pro</code> won’t match. If the value is anything other than <code>starter</code> or <code>pro</code>, visitors quietly see Starter.</p>
+
+    <h2 id="add">Step 2 · Add it to your pricing page</h2>
+    <p>Pick <strong>one</strong> option. If you’re not a developer, use Option A.</p>
+
+    <div class="box">
+      <h3>Option A · Paste a snippet <span class="tag">easiest</span></h3>
+      <ol>
+        <li>Copy the code below.</li>
+        <li>Open your pricing page’s HTML and paste it where the pricing cards should appear, somewhere between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code>. In a site builder, paste it into a “custom HTML” or “embed” block.</li>
+        <li>Replace <code>THEIR_KEY</code> with the client-side key you copied. Keep the quote marks around it.</li>
+        <li>Save and publish your page.</li>
+      </ol>
 <pre tabindex="0" aria-label="Snippet code"><code>&lt;div id="pricing"&gt;&lt;/div&gt;
 &lt;script type="module"
   src="https://darshith2527-sketch.github.io/planFirst/planfirst.js"
   data-flagsmith-key="THEIR_KEY"&gt;&lt;/script&gt;</code></pre>
-      <p class="muted">Until you set a real key, the snippet shows Starter and records nothing. If your site has a Content-Security-Policy, allow the script host and <code>https://*.flagsmith.com</code>.</p>
+      <p class="muted">What the two parts do: the <code>&lt;div&gt;</code> is the empty spot where the cards appear, and the <code>&lt;script&gt;</code> loads PlanFirst, asks Flagsmith which plan to highlight, and draws PlanFirst’s sample Free / Starter / Pro cards there.</p>
+      <p class="muted">Until you put in a real key, the snippet shows Starter and records nothing, so it can’t break your page.</p>
     </div>
 
     <div class="box">
       <h3>Option B · Your own cards with the Flagsmith SDK <span class="tag">React / npm</span></h3>
-      <p class="muted">Keep your own design. Install the SDK with <code>npm i @flagsmith/flagsmith</code>, then:</p>
+      <p class="muted">For developers who want to keep their own design. Install the SDK with <code>npm i @flagsmith/flagsmith</code>, then:</p>
 <pre tabindex="0" aria-label="React SDK code"><code>import flagsmith from '@flagsmith/flagsmith';
 
 await flagsmith.init({ environmentID: 'THEIR_KEY', enableEvents: true });
@@ -51,15 +114,48 @@ const plan = flagsmith.getExperimentFlag('default_plan')?.value === 'pro'
 // Highlight `plan` in your cards. On the Upgrade click:
 flagsmith.trackEvent('plan_upgrade_click');
 await flagsmith.flushEvents();                  // send it before checkout</code></pre>
-      <p class="muted">Count one upgrade per person, and show Starter if Flagsmith doesn’t answer within a few seconds, as PlanFirst does.</p>
+      <p class="muted">Count one upgrade per person, and show Starter if Flagsmith doesn’t answer within a few seconds, as PlanFirst does. Testing something other than pricing? The <a href="./setup.html">Set up</a> page writes this code for any flag and event names.</p>
     </div>
 
-    <h2>3. Read the results and pick the winner</h2>
+    <h2 id="test">Step 3 · Check that it works</h2>
     <ol>
-      <li>Let it run until each version has a few hundred visitors. Small numbers swing by chance.</li>
-      <li>In Flagsmith, open the experiment to see visitors and upgrades for <code>starter</code> and <code>pro</code>.</li>
-      <li>When one is clearly ahead, set <code>default_plan</code> to that value for 100% of visitors. No code change needed.</li>
+      <li><strong>Open your pricing page.</strong>
+        <p class="see">three plan cards, with Starter or Pro marked “Recommended”.</p></li>
+      <li><strong>Reload a few times.</strong> The highlighted plan should stay the same. That’s on purpose: each visitor keeps their version on every visit.</li>
+      <li><strong>Try a private / incognito window.</strong> It counts as a new visitor, so you may get the other version. Try a few private windows to see both.</li>
+      <li><strong>Run the checker.</strong> Open the <a href="./check.html">Check</a> page and enter your client-side key. It tells you whether <code>default_plan</code> is set up correctly.</li>
     </ol>
+    <p class="muted">Your own test clicks are counted too. That’s fine for a quick test; they won’t matter once real visitors arrive.</p>
+
+    <h2 id="results">Step 4 · Read the results and pick the winner</h2>
+    <ol>
+      <li><strong>Wait.</strong> Leave it running until each version has at least a few hundred visitors, often a couple of weeks. With small numbers, the “winner” can just be luck.</li>
+      <li><strong>Look at the numbers.</strong> In Flagsmith, open the experiment to see visitors and upgrades for <code>starter</code> and <code>pro</code>. You can also paste them into the <a href="./check.html">Check</a> page to compare.</li>
+      <li><strong>Pick the winner.</strong> When one version is clearly ahead, edit <code>default_plan</code> in Flagsmith and give that value 100%. Everyone sees it from then on. No code change needed.</li>
+    </ol>
+
+    <h2 id="help">If something goes wrong</h2>
+    <details class="behind fix">
+      <summary>It always shows Starter</summary>
+      <p>Check that the flag is named exactly <code>default_plan</code>, that its values are exactly <code>starter</code> and <code>pro</code> in lowercase, and that the feature is switched on in the same environment your key belongs to. Also make sure you replaced <code>THEIR_KEY</code>. Then try a few private windows: you may simply have landed in the Starter group.</p>
+    </details>
+    <details class="behind fix">
+      <summary>Nothing appears where the cards should be</summary>
+      <p>Make sure you pasted <em>both</em> parts, the <code>&lt;div id="pricing"&gt;</code> and the <code>&lt;script&gt;</code>, and that the page is saved and published. Some site builders strip scripts from plain text blocks; use their “custom HTML” or “embed” block instead.</p>
+    </details>
+    <details class="behind fix">
+      <summary>My site has a Content-Security-Policy</summary>
+      <p>If your browser’s console mentions “Content Security Policy”, your site blocks outside scripts. Allow <code>https://darshith2527-sketch.github.io</code> in <code>script-src</code> and <code>https://*.flagsmith.com</code> in <code>connect-src</code>.</p>
+    </details>
+    <details class="behind fix">
+      <summary>Upgrades aren’t showing up in Flagsmith</summary>
+      <p>The metric must use the event name <code>plan_upgrade_click</code> exactly, and the experiment must be running on <code>default_plan</code>. Each person’s upgrade is counted once, so clicking again from the same browser won’t raise the number. Flagsmith can also take a little while to show new events.</p>
+    </details>
+    <details class="behind fix">
+      <summary>Flagsmith is slow or down</summary>
+      <p>Nothing to fix. If Flagsmith doesn’t answer within 3 seconds, PlanFirst shows Starter and records nothing, so a bad day never skews your results.</p>
+    </details>
+
     <p><a class="btn primary" href="./demo.html">Try the demo first</a></p>
   </main>
 
