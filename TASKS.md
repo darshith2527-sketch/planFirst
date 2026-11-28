@@ -5,7 +5,7 @@ Deadline: hacking ends 29 Nov 20:00 IST; target submission 18:00 IST.
 ## Done (Track A)
 
 - [x] Flagsmith flag `default_plan` (starter/pro) and event metric `plan_upgrade_click`.
-- [x] Development experiment 1656 running; Production experiment 609 created (not started).
+- [x] Development experiment 1656 running; Production experiment 609 running since 2026-11-28 18:54 IST.
 - [x] Pricing widget with exposure logging, one conversion per visitor, and Starter fallback.
 - [x] esbuild bundle with the client key injected at build time (`PF_ENV` picks the environment).
 - [x] Landing, demo and results pages.
@@ -19,7 +19,7 @@ Deadline: hacking ends 29 Nov 20:00 IST; target submission 18:00 IST.
 ## Pending
 
 - [ ] Check `.env.example` lists both `FLAGSMITH_DEV_ENVIRONMENT_KEY=` and `FLAGSMITH_ENVIRONMENT_KEY=` with empty values.
-- [ ] Start Production experiment 609 (needs explicit approval), then refresh `results.json` with `PF_ENV=production node snapshot.js`.
+- [ ] Refresh `results.json` with `PF_ENV=production node snapshot.js` once 609 has visitors.
 - [ ] Review prompts / submission write-up.
 
 ## Not started (docs listed in the master prompt)

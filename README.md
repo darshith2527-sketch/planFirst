@@ -13,7 +13,7 @@ Built for the WeMakeDevs × Flagsmith hackathon.
 | Environment | Experiment | Metric | Status |
 |---|---|---|---|
 | Development | 1656 | 1685 | Running. Test traffic only. |
-| Production | 609 | 602 | Created, **not started**. |
+| Production | 609 | 602 | **Running** since 2026-11-28 18:54 IST. Real visitors to the live site. |
 
 ## Pages
 
@@ -71,7 +71,7 @@ npm run simulate -- 300   # Development only
 
 - Deduplication is per browser, not per person: clearing storage or switching browsers creates a new visitor.
 - Only Chrome has been tested end to end.
-- Live at https://darshith2527-sketch.github.io/planFirst/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`, built with the Production key). Production experiment 609 is not started yet, so live visits aren't counted.
+- Live at https://darshith2527-sketch.github.io/planFirst/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`, built with the Production key). Production experiment 609 is running, so live visits are counted.
 
 ## Project docs
 

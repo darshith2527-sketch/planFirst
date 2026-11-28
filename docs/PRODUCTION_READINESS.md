@@ -105,7 +105,7 @@ PlanFirst is a static site (HTML + one JS bundle) that talks only to Flagsmith. 
 | Item | Status | Evidence / reason |
 |---|---|---|
 | Data integrity: no simulated data in Production | VERIFIED | `simulate.js` exits 1 unless the target is Development; `PF_ENV=production node simulate.js 1` printed the refusal and sent nothing. |
-| Production experiment started | NOT STARTED | 609 awaits explicit approval. |
+| Production experiment started | VERIFIED | Started 2026-11-28 13:24 UTC; Flagsmith reports `status: running`. |
 | Privacy notice / cookie banner | NOT STARTED | `localStorage` use is not disclosed on the pages. |
 
 ## 15. Post-launch operations
