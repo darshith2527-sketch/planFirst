@@ -1,7 +1,7 @@
 // Bundles the site into dist/ for GitHub Pages. The Flagsmith client key is baked in at
 // build time (it is a public browser key); the admin API key is never read here.
 import { build } from 'esbuild';
-import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, rmSync } from 'node:fs';
 import { clientKey, target } from './env.js';
 
 rmSync('dist', { recursive: true, force: true });
@@ -31,5 +31,6 @@ await build({
   logLevel: 'warning',
 });
 for (const f of ['index.html', 'demo.html', 'install.html', 'results.html', 'results.json', 'setup.html', 'check.html', 'site.css']) copyFileSync(f, `dist/${f}`);
+cpSync('fonts', 'dist/fonts', { recursive: true }); // self-hosted Geist (OFL), allowed by default-src 'self'
 
 console.log(`dist/ built (${target})`);
