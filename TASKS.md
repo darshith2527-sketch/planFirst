@@ -9,7 +9,9 @@ Deadline: hacking ends 29 Nov 20:00 IST; target submission 18:00 IST.
 - [x] Pricing widget with exposure logging, one conversion per visitor, and Starter fallback.
 - [x] esbuild bundle with the client key injected at build time (`PF_ENV` picks the environment).
 - [x] Landing, demo and results pages.
-- [x] Unit tests (5) and Playwright e2e tests (6) passing.
+- [x] Unit tests (5) and Playwright e2e tests (10) passing.
+- [x] Product site: home, demo, install guide, results explained; snippet key rules.
+- [ ] Check cross-origin loading of the snippet from GitHub Pages (CORS).
 - [x] Phase 10 review fixes: blocked-storage fallback, `pagehide` flush catch, CSP meta tags; `npm audit` clean.
 - [x] `.gitignore` covers `.env*`, `flagsmith.env`, keys, `node_modules/` and `dist/`.
 - [x] README, TASKS, CHANGELOG and production-readiness checklist.

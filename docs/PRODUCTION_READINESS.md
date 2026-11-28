@@ -39,7 +39,7 @@ PlanFirst is a static site (HTML + one JS bundle) that talks only to Flagsmith. 
 | Only client keys in the bundle | IMPLEMENTED | `env.js` reads only `FLAGSMITH_DEV_ENVIRONMENT_KEY` / `FLAGSMITH_ENVIRONMENT_KEY` (client keys, public by design). Repo code never reads the admin key; `snapshot.js` uses the flagsmith CLI's existing login. |
 | No personal data collected | IMPLEMENTED | Visitor ID is a random `user_<uuid>`; no names, emails or IPs stored by the app. |
 | Security response headers | BLOCKED | GitHub Pages doesn't let the site set response headers. |
-| CSP via `<meta http-equiv>` | VERIFIED | All 3 pages: `default-src 'self'`, `connect-src 'self' https://*.flagsmith.com`, `style-src 'self' 'unsafe-inline'` (Shadow DOM and page styles), `object-src`/`base-uri`/`form-action 'none'`. `results.html` allows its inline script by `sha256` hash: re-hash it after any edit. e2e: no CSP console errors on any page, and test 1 still reaches real Flagsmith. `frame-ancestors` can't be set by meta tag. |
+| CSP via `<meta http-equiv>` | VERIFIED | All 4 pages: `default-src 'self'`, `connect-src 'self' https://*.flagsmith.com`, `style-src 'self' 'unsafe-inline'` (Shadow DOM and page styles), `object-src`/`base-uri`/`form-action 'none'`. `results.html` allows its inline script by `sha256` hash: re-hash it after any edit. e2e: no CSP console errors on any page, and test 1 still reaches real Flagsmith. `frame-ancestors` can't be set by meta tag. |
 | Dependency audit | VERIFIED | `npm audit`: 0 vulnerabilities (2026-11-28). |
 | Forged experiment data | NOT APPLICABLE (accepted risk) | The client key is public, so anyone can send fake exposures or events to experiment 609. Inherent to client-side experiments; note it when reading results. |
 | CI supply chain | IMPLEMENTED | Actions pinned to major-version tags (`@v4`, `@v3`), not commit SHAs; workflow permissions are minimal. |
@@ -79,7 +79,7 @@ PlanFirst is a static site (HTML + one JS bundle) that talks only to Flagsmith. 
 | Item | Status | Evidence / reason |
 |---|---|---|
 | Unit tests | VERIFIED | `npm test`: 5/5 pass. |
-| E2E tests | VERIFIED | `npm run test:e2e`: 6/6 pass (assignment, Flagsmith down, storage blocked, CSP on 3 pages) in system Chrome against real Development Flagsmith (event POSTs answered locally, so no test conversions are recorded; exposures are recorded in experiment 1656). |
+| E2E tests | VERIFIED | `npm run test:e2e`: 10/10 pass (assignment, Flagsmith down, storage blocked, CSP on 4 pages, snippet key, `THEIR_KEY` placeholder, other origin with no key) in system Chrome against real Development Flagsmith (event POSTs answered locally, so no test conversions are recorded; exposures are recorded in experiment 1656). |
 | One conversion per visitor | VERIFIED | Unit test `claimConversion` and e2e reload check: exactly 1 event. |
 | Tests in CI | IMPLEMENTED | Workflow runs unit tests (`npm test`) before building; e2e tests are not run in CI. |
 

@@ -18,6 +18,6 @@ await build({
   define: { __FLAGSMITH_KEY__: JSON.stringify(clientKey) },
   logLevel: 'warning',
 });
-for (const f of ['index.html', 'demo.html', 'results.html', 'results.json']) copyFileSync(f, `dist/${f}`);
+for (const f of ['index.html', 'demo.html', 'install.html', 'results.html', 'results.json', 'site.css']) copyFileSync(f, `dist/${f}`);
 
 console.log(`dist/ built (${target})`);

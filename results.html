@@ -5,22 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- CSP: GitHub Pages cannot send headers. results.html: re-hash the inline script if you edit it (see docs/PRODUCTION_READINESS.md). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sn85bF/roxCAyQhLgEQeqP5/90Iwr2uYffb6qIxzINk='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.flagsmith.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
-  <title>PlanFirst · Results</title>
-  <style>
-    body { font-family: system-ui, sans-serif; color: #1a202c; margin: 0; padding: 3rem 1rem; background: #fafafa; line-height: 1.5; }
-    main { max-width: 40rem; margin: 0 auto; }
-    nav { color: #6b7280; margin-bottom: 1.5rem; }
-    .badge { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: #fef3c7; color: #92400e; }
-    .badge.production { background: #dcfce7; color: #166534; }
-    table { width: 100%; border-collapse: collapse; background: #fff; margin: 1.25rem 0; }
-    th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid #e5e7eb; }
-    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-    .muted { color: #6b7280; font-size: .9rem; }
-  </style>
+  <title>PlanFirst results · Starter vs Pro upgrades</title>
+  <meta name="description" content="Live snapshot of the PlanFirst experiment: how many visitors saw Starter or Pro highlighted, and how many of them upgraded." />
+  <link rel="stylesheet" href="./site.css" />
 </head>
 <body>
-  <main>
-    <nav><a href="./">← PlanFirst</a> · <a href="./demo.html">Demo</a></nav>
+  <header class="top">
+    <a class="brand" href="./">Plan<span>First</span></a>
+    <nav><a href="./demo.html">Demo</a><a href="./install.html">Install</a><a href="./results.html" aria-current="page">Results</a></nav>
+  </header>
+  <main class="narrow">
     <h1>Results <span id="env" class="badge"></span></h1>
     <p id="meta" class="muted">Loading snapshot…</p>
     <table>
@@ -28,6 +22,12 @@
       <tbody id="rows"></tbody>
     </table>
     <p id="notes" class="muted"></p>
+    <h2>How to read this</h2>
+    <div class="box">
+      <p><strong>Variant</strong> is which plan was highlighted. <em>starter (control)</em> is the original page; <em>pro</em> is the change being tested.</p>
+      <p><strong>Visitors</strong> saw that version. <strong>Upgraded</strong> clicked an Upgrade button (counted once per person). <strong>Rate</strong> is upgraded ÷ visitors.</p>
+      <p>Don’t pick a winner from a few visitors: wait until Flagsmith reports the difference as significant. Then set <code>default_plan</code> to the winning value for 100% of visitors.</p>
+    </div>
     <p class="muted">This is a snapshot taken with <code>node snapshot.js</code> from the Flagsmith experiment results API. Live numbers are on <a href="https://app.flagsmith.com/" rel="noopener">Flagsmith</a> (sign-in needed).</p>
   </main>
   <script type="module">

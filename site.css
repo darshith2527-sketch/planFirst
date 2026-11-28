@@ -1,0 +1,51 @@
+/* Shared styles for the PlanFirst pages. The pricing widget has its own styles inside its Shadow DOM. */
+:root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#f8fafc; --card:#fff; --accent:#4f46e5; --accent-soft:#eef2ff; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: var(--accent-soft); padding: .05rem .3rem; border-radius: 4px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; max-width: 64rem; margin: 0 auto; padding: 1.1rem 1.25rem; }
+.brand { font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+.brand span { color: var(--accent); }
+.top nav { display: flex; gap: 1.25rem; }
+.top nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+
+main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+.narrow { max-width: 44rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; letter-spacing: -.02em; margin: 2.5rem 0 1rem; }
+h2 { font-size: 1.5rem; letter-spacing: -.01em; margin: 3.5rem 0 1rem; }
+h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.lead { font-size: 1.2rem; color: #374151; max-width: 40rem; margin: 0 0 2rem; }
+.muted { color: var(--muted); font-size: .92rem; }
+
+.btn { display: inline-block; padding: .75rem 1.3rem; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { filter: brightness(.96); }
+.cta { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; counter-reset: step; }
+.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; counter-increment: step; }
+.steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: .6rem; }
+.steps p { margin: 0; color: #374151; }
+
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; margin: 1rem 0; }
+.box h3 { display: flex; gap: .5rem; align-items: baseline; }
+.tag { font-size: .75rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: .1rem .5rem; border-radius: 999px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; }
+pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 10px; overflow-x: auto; font-size: .85rem; line-height: 1.5; margin: .75rem 0; }
+pre code { background: none; padding: 0; color: inherit; }
+.note { border-left: 3px solid #f59e0b; background: #fffbeb; padding: .7rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+
+table { width: 100%; border-collapse: collapse; background: var(--card); margin: 1.25rem 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: .65rem .85rem; border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.badge.production { background: #dcfce7; color: #166534; }
+
+details.behind { max-width: 34rem; margin: 2.5rem auto 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .6rem 1rem; font-size: .9rem; color: var(--muted); }
+details.behind summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+#who { display: block; margin-top: .5rem; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
+
+footer { max-width: 64rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); }

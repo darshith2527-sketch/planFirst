@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.flagsmith.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Install PlanFirst · A/B test your pricing page with Flagsmith</title>
+  <meta name="description" content="Add PlanFirst to your pricing page in three steps: set up a free Flagsmith flag, paste one snippet (or use the Flagsmith SDK in React), then read the results and roll out the winner." />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Plan<span>First</span></a>
+    <nav><a href="./demo.html">Demo</a><a href="./install.html" aria-current="page">Install</a><a href="./results.html">Results</a></nav>
+  </header>
+
+  <main class="narrow">
+    <h1>Install PlanFirst</h1>
+    <p class="lead">Three steps, about 15 minutes. You need a free Flagsmith account and access to your pricing page’s code.</p>
+
+    <h2>1. Set up Flagsmith</h2>
+    <ol>
+      <li>Create a free account at <a href="https://www.flagsmith.com/" rel="noopener">flagsmith.com</a> and a project.</li>
+      <li>Create a feature called <code>default_plan</code>. Make it <strong>multivariate</strong> with two values, <code>starter</code> and <code>pro</code>, split 50 / 50.</li>
+      <li>Create a metric that counts the event <code>plan_upgrade_click</code>, and start an experiment on <code>default_plan</code> with that metric.</li>
+      <li>Open <em>SDK Keys</em> for your environment and copy the <strong>client-side</strong> key. It is safe to put in a web page.</li>
+    </ol>
+    <p class="note">Names are case-sensitive. If the flag value is anything other than <code>starter</code> or <code>pro</code>, visitors silently see Starter.</p>
+
+    <h2>2. Add it to your pricing page</h2>
+    <div class="box">
+      <h3>Option A · Paste a snippet <span class="tag">no build step</span></h3>
+      <p class="muted">Put this where your pricing cards should appear. Replace <code>THEIR_KEY</code> with your client key. It shows PlanFirst’s sample Free / Starter / Pro cards, so it suits a quick test or a simple site.</p>
+<pre><code>&lt;div id="pricing"&gt;&lt;/div&gt;
+&lt;script type="module"
+  src="https://darshith2527-sketch.github.io/planFirst/planfirst.js"
+  data-flagsmith-key="THEIR_KEY"&gt;&lt;/script&gt;</code></pre>
+      <p class="muted">Until you set a real key, the snippet shows Starter and records nothing. If your site has a Content-Security-Policy, allow the script host and <code>https://*.flagsmith.com</code>.</p>
+    </div>
+
+    <div class="box">
+      <h3>Option B · Your own cards with the Flagsmith SDK <span class="tag">React / npm</span></h3>
+      <p class="muted">Keep your own design. Install the SDK with <code>npm i @flagsmith/flagsmith</code>, then:</p>
+<pre><code>import flagsmith from '@flagsmith/flagsmith';
+
+await flagsmith.init({ environmentID: 'THEIR_KEY', enableEvents: true });
+await flagsmith.identify(user.id);              // same person, same version
+const plan = flagsmith.getExperimentFlag('default_plan')?.value === 'pro'
+  ? 'pro' : 'starter';                          // anything else: Starter
+
+// Highlight `plan` in your cards. On the Upgrade click:
+flagsmith.trackEvent('plan_upgrade_click');
+await flagsmith.flushEvents();                  // send it before checkout</code></pre>
+      <p class="muted">Count one upgrade per person, and show Starter if Flagsmith doesn’t answer within a few seconds, as PlanFirst does.</p>
+    </div>
+
+    <h2>3. Read the results and pick the winner</h2>
+    <ol>
+      <li>Let it run until each version has a few hundred visitors. Small numbers swing by chance.</li>
+      <li>In Flagsmith, open the experiment to see visitors and upgrades for <code>starter</code> and <code>pro</code>.</li>
+      <li>When one is clearly ahead, set <code>default_plan</code> to that value for 100% of visitors. No code change needed.</li>
+    </ol>
+    <p><a class="btn primary" href="./demo.html">Try the demo first</a></p>
+  </main>
+
+  <footer>PlanFirst · built with <a href="https://www.flagsmith.com/" rel="noopener">Flagsmith</a> for the WeMakeDevs × Flagsmith hackathon.</footer>
+</body>
+</html>

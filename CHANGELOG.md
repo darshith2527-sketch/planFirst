@@ -3,6 +3,9 @@
 ## Unreleased (2026-11-28)
 
 ### Added
+- Product-style site: shared `site.css`, new home page, `install.html` setup guide (snippet or SDK), plain-words key on `results.html`.
+- `data-flagsmith-key` on the script tag sets the key; empty, `THEIR_KEY`, or a missing key on another origin falls back to Starter with no Flagsmith calls.
+- e2e tests for the snippet key and the placeholder, and CSP on `install.html` (10 in total, including another origin with no key).
 - Pricing widget (`src/widget.js`, `src/logic.js`) in a Shadow DOM: Free, Starter and Pro cards, with the Flagsmith-assigned plan highlighted.
 - Exposure logging through `getExperimentFlag('default_plan')`; `plan_upgrade_click` sent once per visitor and flushed on click and `pagehide`.
 - Fallback to Starter with no events when Flagsmith doesn't answer within 3 s.

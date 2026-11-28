@@ -4,20 +4,37 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.flagsmith.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
-  <title>PlanFirst · Demo</title>
+  <title>PlanFirst demo · NoteNest pricing page</title>
+  <meta name="description" content="A live PlanFirst demo: the NoteNest pricing page, where Flagsmith decides whether Starter or Pro is highlighted for you." />
+  <link rel="stylesheet" href="./site.css" />
   <style>
-    body { font-family: system-ui, sans-serif; color: #1a202c; margin: 0; padding: 3rem 1rem; background: #fafafa; }
-    h1 { text-align: center; margin: 0 0 .25rem; }
-    .sub { text-align: center; color: #6b7280; margin: 0 0 2.5rem; }
-    #who { display: block; text-align: center; color: #6b7280; margin-top: 1rem; }
+    .shop { text-align: center; }
+    .shop h1 { margin-top: 1.5rem; }
+    .shop .lead { margin: 0 auto 2.5rem; }
+    .demo-bar { text-align: center; background: var(--accent-soft); color: #3730a3; font-size: .9rem; padding: .5rem 1rem; }
   </style>
 </head>
 <body>
-  <p class="sub"><a href="./">← PlanFirst</a> · <a href="./results.html">Results</a></p>
-  <h1>Pick your plan</h1>
-  <p class="sub">Upgrade any time. Cancel any time.</p>
-  <div id="pricing"></div>
-  <small id="who"></small>
+  <p class="demo-bar">Live demo of PlanFirst. NoteNest is a made-up app; no payment happens.</p>
+  <header class="top">
+    <a class="brand" href="./">Plan<span>First</span></a>
+    <nav><a href="./demo.html" aria-current="page">Demo</a><a href="./install.html">Install</a><a href="./results.html">Results</a></nav>
+  </header>
+
+  <main>
+    <div class="shop">
+      <p class="muted">NoteNest</p>
+      <h1>Pick your plan</h1>
+      <p class="lead">Upgrade any time. Cancel any time.</p>
+    </div>
+    <div id="pricing"></div>
+
+    <details class="behind">
+      <summary>Behind the scenes</summary>
+      <p>Flagsmith picked which plan is marked “Recommended” for you. You’ll see the same one on every visit.</p>
+      <small id="who"></small>
+    </details>
+  </main>
 
   <script type="module" src="./planfirst.js"></script>
 </body>

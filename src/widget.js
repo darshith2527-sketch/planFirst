@@ -50,6 +50,7 @@ export async function mountPricing(host, { sdk, environmentKey, storage, timeout
   let tracked = false;
   let userId = null;
   try {
+    if (!environmentKey) throw new Error('no Flagsmith key');
     // Reading localStorage throws when the browser blocks storage; treat that like Flagsmith being down.
     storage ??= window.localStorage;
     userId = visitorId(storage);

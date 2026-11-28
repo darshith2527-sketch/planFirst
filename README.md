@@ -17,9 +17,19 @@ Built for the WeMakeDevs × Flagsmith hackathon.
 
 ## Pages
 
-- `index.html`: landing page.
-- `demo.html`: the pricing widget running the experiment.
-- `results.html`: renders `results.json`, a snapshot of Flagsmith's computed results.
+- `index.html`: home page, with a short story of how a team uses PlanFirst.
+- `demo.html`: the NoteNest demo pricing page running the experiment, with a "Behind the scenes" panel.
+- `install.html`: setup guide. Step 1 Flagsmith, Step 2 the snippet (Option A) or the Flagsmith SDK (Option B), Step 3 reading results and rolling out.
+- `results.html`: renders `results.json`, a snapshot of Flagsmith's computed results, with a plain-words key.
+
+### Snippet key rules
+
+`planfirst.js` reads `data-flagsmith-key` from its own `<script>` tag:
+- A real key: used as the Flagsmith client key.
+- Empty or the `THEIR_KEY` placeholder: no Flagsmith calls; the page shows Starter and records nothing.
+- No attribute on this site: the built-in key. No attribute on another site: treated like the placeholder, so other sites never feed this project's experiment.
+
+Loading the script from another site needs GitHub Pages to allow cross-origin module loads (CORS); not yet checked.
 
 `results.json` currently holds **Development** test data from manual clicks and e2e runs (2 visitors, both in the Starter control). It is not evidence for or against the hypothesis.
 
