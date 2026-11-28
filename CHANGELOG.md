@@ -11,6 +11,7 @@
 - `snapshot.js` to copy Flagsmith experiment results into `results.json`.
 - `simulate.js` for illustrative synthetic traffic; refuses any target but Development.
 - Unit tests (`node:test`) and Playwright e2e tests using system Chrome.
+- GitHub Actions workflow (`.github/workflows/pages.yml`): runs `npm test`, builds with the Production key from the `FLAGSMITH_ENVIRONMENT_KEY` secret, deploys to GitHub Pages.
 
 ### Changed
 - `npm start` now builds the bundle and serves `dist/` on port 8081 (previously wrote `config.js`).

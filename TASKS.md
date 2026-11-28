@@ -13,12 +13,12 @@ Deadline: hacking ends 29 Nov 20:00 IST; target submission 18:00 IST.
 - [x] `.gitignore` covers `.env*`, `flagsmith.env`, keys, `node_modules/` and `dist/`.
 - [x] README, TASKS, CHANGELOG and production-readiness checklist.
 - [x] `simulate.js` refuses any target but Development (checked: `PF_ENV=production` exits 1 before sending).
+- [x] First commit pushed to github.com/darshith2527-sketch/planFirst.
+- [x] Deployed to GitHub Pages through GitHub Actions with the Production key from a repository secret: https://darshith2527-sketch.github.io/planFirst/
 
 ## Pending
 
 - [ ] Check `.env.example` lists both `FLAGSMITH_DEV_ENVIRONMENT_KEY=` and `FLAGSMITH_ENVIRONMENT_KEY=` with empty values.
-- [ ] First commit (repo has none yet).
-- [ ] Deploy to GitHub Pages through GitHub Actions; Production client key from a repository secret.
 - [ ] Start Production experiment 609 (needs explicit approval), then refresh `results.json` with `PF_ENV=production node snapshot.js`.
 - [ ] Review prompts / submission write-up.
 
@@ -35,4 +35,4 @@ Deadline: hacking ends 29 Nov 20:00 IST; target submission 18:00 IST.
 ## Track B (pending, not part of this submission)
 
 Full production maturity: accounts and RBAC, database backups, CI/CD, security scanning, monitoring and alerts, load testing, disaster recovery, privacy/legal, billing, advanced analytics, multi-framework widget integrations.
-Not started; most items don't apply to a static site. CI/CD is the only one planned before the deadline (Phase 8).
+Not started; most items don't apply to a static site. CI/CD (Phase 8) is done: test, build and deploy on push to `main`.

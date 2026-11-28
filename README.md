@@ -71,7 +71,7 @@ npm run simulate -- 300   # Development only
 
 - Deduplication is per browser, not per person: clearing storage or switching browsers creates a new visitor.
 - Only Chrome has been tested end to end.
-- Not deployed yet. GitHub Pages deployment is pending (see `TASKS.md`).
+- Live at https://darshith2527-sketch.github.io/planFirst/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`, built with the Production key). Production experiment 609 is not started yet, so live visits aren't counted.
 
 ## Project docs
 

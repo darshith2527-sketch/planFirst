@@ -35,7 +35,7 @@ PlanFirst is a static site (HTML + one JS bundle) that talks only to Flagsmith. 
 
 | Item | Status | Evidence / reason |
 |---|---|---|
-| Secrets out of source control | IMPLEMENTED | `.gitignore` covers `.env`, `.env.*`, `flagsmith.env`, `*.pem`, `*.key`. No commits yet, so not verified against history. |
+| Secrets out of source control | VERIFIED | `.gitignore` covers `.env`, `.env.*`, `flagsmith.env`, `*.pem`, `*.key`. First commit `eb1728f` scanned before push: no admin keys. Production client key comes from the `FLAGSMITH_ENVIRONMENT_KEY` repository secret. |
 | Only client keys in the bundle | IMPLEMENTED | `env.js` reads only `FLAGSMITH_DEV_ENVIRONMENT_KEY` / `FLAGSMITH_ENVIRONMENT_KEY` (client keys, public by design). Repo code never reads the admin key; `snapshot.js` uses the flagsmith CLI's existing login. |
 | No personal data collected | IMPLEMENTED | Visitor ID is a random `user_<uuid>`; no names, emails or IPs stored by the app. |
 | Security response headers | BLOCKED | GitHub Pages doesn't let the site set response headers. |
@@ -62,14 +62,14 @@ PlanFirst is a static site (HTML + one JS bundle) that talks only to Flagsmith. 
 
 | Item | Status | Evidence / reason |
 |---|---|---|
-| Hosting, TLS, CDN | NOT STARTED | GitHub Pages deploy pending (Phase 8). |
+| Hosting, TLS, CDN | VERIFIED | GitHub Pages over HTTPS: https://darshith2527-sketch.github.io/planFirst/ returns 200; deployed `planfirst.js` contains the Production client key; live demo got `pro` from Flagsmith (not the fallback). |
 
 ## 9. CI/CD
 
 | Item | Status | Evidence / reason |
 |---|---|---|
-| Git workflow | NOT STARTED | Repo initialised on `main`, no commits. |
-| Build + deploy pipeline | NOT STARTED | GitHub Actions workflow not written. |
+| Git workflow | IMPLEMENTED | Public repo github.com/darshith2527-sketch/planFirst, single `main` branch. No branch protection or PR review. |
+| Build + deploy pipeline | VERIFIED | `.github/workflows/pages.yml`: on push to `main`, `npm ci`, `npm test`, Production build, deploy to Pages. First run deployed the live site. |
 
 ## 10. Testing
 
@@ -78,7 +78,7 @@ PlanFirst is a static site (HTML + one JS bundle) that talks only to Flagsmith. 
 | Unit tests | VERIFIED | `npm test`: 5/5 pass. |
 | E2E tests | VERIFIED | `npm run test:e2e`: 2/2 pass in system Chrome against real Development Flagsmith (event POSTs answered locally, so no test conversions are recorded; exposures are recorded in experiment 1656). |
 | One conversion per visitor | VERIFIED | Unit test `claimConversion` and e2e reload check: exactly 1 event. |
-| Tests in CI | NOT STARTED | No CI yet. |
+| Tests in CI | IMPLEMENTED | Workflow runs unit tests (`npm test`) before building; e2e tests are not run in CI. |
 
 ## 11. Load and stress testing
 
@@ -98,7 +98,7 @@ PlanFirst is a static site (HTML + one JS bundle) that talks only to Flagsmith. 
 | Item | Status | Evidence / reason |
 |---|---|---|
 | Degrades if Flagsmith is unavailable | VERIFIED | See 6, fallback test. |
-| Hosting availability | NOT STARTED | Depends on Phase 8 deploy. |
+| Hosting availability | IMPLEMENTED | Served by GitHub Pages' CDN; no SLA, no uptime monitoring. |
 
 ## 14. Legal, business and launch
 
