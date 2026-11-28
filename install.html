@@ -31,7 +31,7 @@
     <div class="box">
       <h3>Option A · Paste a snippet <span class="tag">no build step</span></h3>
       <p class="muted">Put this where your pricing cards should appear. Replace <code>THEIR_KEY</code> with your client key. It shows PlanFirst’s sample Free / Starter / Pro cards, so it suits a quick test or a simple site.</p>
-<pre><code>&lt;div id="pricing"&gt;&lt;/div&gt;
+<pre tabindex="0" aria-label="Snippet code"><code>&lt;div id="pricing"&gt;&lt;/div&gt;
 &lt;script type="module"
   src="https://darshith2527-sketch.github.io/planFirst/planfirst.js"
   data-flagsmith-key="THEIR_KEY"&gt;&lt;/script&gt;</code></pre>
@@ -41,7 +41,7 @@
     <div class="box">
       <h3>Option B · Your own cards with the Flagsmith SDK <span class="tag">React / npm</span></h3>
       <p class="muted">Keep your own design. Install the SDK with <code>npm i @flagsmith/flagsmith</code>, then:</p>
-<pre><code>import flagsmith from '@flagsmith/flagsmith';
+<pre tabindex="0" aria-label="React SDK code"><code>import flagsmith from '@flagsmith/flagsmith';
 
 await flagsmith.init({ environmentID: 'THEIR_KEY', enableEvents: true });
 await flagsmith.identify(user.id);              // same person, same version

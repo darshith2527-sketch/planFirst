@@ -30,13 +30,13 @@
     <h2>Who is winning?</h2>
     <div class="box">
       <p class="muted">Copy the numbers from your Flagsmith experiment.</p>
-      <table>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Results table"><table>
         <thead><tr><th>Version</th><th class="num">Visitors</th><th class="num">Conversions</th></tr></thead>
         <tbody>
           <tr><td><input id="aname" value="starter" size="8" /></td><td class="num"><input id="av" type="number" min="0" value="0" /></td><td class="num"><input id="ac" type="number" min="0" value="0" /></td></tr>
           <tr><td><input id="bname" value="pro" size="8" /></td><td class="num"><input id="bv" type="number" min="0" value="0" /></td><td class="num"><input id="bc" type="number" min="0" value="0" /></td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p id="verdict" class="lead"></p>
       <p id="detail" class="muted"></p>
     </div>

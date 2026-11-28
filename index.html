@@ -15,27 +15,100 @@
   </header>
 
   <main>
-    <h1>Stop guessing which plan to highlight.</h1>
-    <p class="lead">PlanFirst shows half your visitors “Starter” as the recommended plan and half “Pro”, counts who upgrades, and tells you which one wins.</p>
-    <div class="cta">
-      <a class="btn primary" href="./demo.html">See demo</a>
-      <a class="btn" href="./install.html">Install</a>
-    </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Pricing A/B tests with Flagsmith</p>
+      <h1 id="hero-title">Stop guessing which plan to highlight.</h1>
+      <p class="lead">PlanFirst shows half your visitors “Starter” as the recommended plan and half “Pro”, counts who upgrades, and tells you which one wins.</p>
+      <div class="cta">
+        <a class="btn primary" href="./demo.html">See demo</a>
+        <a class="btn" href="./install.html">Install</a>
+      </div>
 
-    <h2>How Riya used it for NoteNest</h2>
-    <ol class="steps">
-      <li><h3>The question</h3><p>Riya runs NoteNest, a note-taking app. Her pricing page highlights Starter. Would highlighting Pro bring in more upgrades?</p></li>
-      <li><h3>Two lines of setup</h3><p>Her developer pastes the PlanFirst snippet into the pricing page and adds her Flagsmith key. No new server, no login.</p></li>
-      <li><h3>Visitors are split</h3><p>Each visitor quietly sees one version, Starter or Pro highlighted, and keeps seeing the same one. Clicks on “Upgrade” are counted once per person.</p></li>
-      <li><h3>She picks the winner</h3><p>After a few weeks Riya opens Flagsmith, sees which version got more upgrades, and sets it for everyone with one switch.</p></li>
-    </ol>
+      <figure class="preview" aria-label="Sample preview of the two versions visitors see">
+        <div class="preview-head"><span>What two visitors see</span><span class="tag sample">Sample</span></div>
+        <div class="preview-grid">
+          <div class="visitor">
+            <p>Visitor A · version <code>starter</code></p>
+            <div class="mini"><div><b>Free</b></div><div class="pick"><b>Starter</b></div><div><b>Pro</b></div></div>
+          </div>
+          <div class="visitor">
+            <p>Visitor B · version <code>pro</code></p>
+            <div class="mini"><div><b>Free</b></div><div><b>Starter</b></div><div class="pick"><b>Pro</b></div></div>
+          </div>
+        </div>
+        <figcaption class="preview-foot">Each visitor keeps seeing the same version on every visit.</figcaption>
+      </figure>
+    </section>
 
-    <h2>Why you can trust it</h2>
-    <div class="grid2">
-      <div class="box"><h3>Your data stays with you</h3><p class="muted">Results go to your own Flagsmith account. PlanFirst has no server and keeps nothing.</p></div>
-      <div class="box"><h3>Safe if anything fails</h3><p class="muted">If Flagsmith can’t be reached in 3 seconds, the page shows Starter and records nothing, so a bad day never skews your numbers.</p></div>
-      <div class="box"><h3>Open source and tested</h3><p class="muted">The code, unit tests and browser tests are public on <a href="https://github.com/darshith2527-sketch/planFirst" rel="noopener">GitHub</a>.</p></div>
-    </div>
+    <section class="section" aria-labelledby="cap-title">
+      <div class="section-head">
+        <h2 id="cap-title">What you get</h2>
+        <p>A pricing widget and two small tools, all running on your own Flagsmith account.</p>
+      </div>
+      <div class="panel">
+        <div class="row"><div><h3>Pricing widget</h3><p>Free / Starter / Pro cards with the plan Flagsmith picks marked “Recommended”. Upgrade clicks are counted once per person.</p></div><a class="arrow" href="./demo.html">Demo</a></div>
+        <div class="row"><div><h3>Safe if anything fails</h3><p>If Flagsmith can’t be reached in 3 seconds, the page shows Starter and records nothing, so a bad day never skews your numbers.</p></div></div>
+        <div class="row"><div><h3>Your data stays with you</h3><p>Results go to your own Flagsmith account. PlanFirst has no server and keeps nothing.</p></div></div>
+        <div class="row"><div><h3>Set up any A/B test</h3><p>Not just pricing: test a headline, a button or a whole section. Fill in three names and copy what you get.</p></div><a class="arrow" href="./setup.html">Set up</a></div>
+        <div class="row"><div><h3>Check your setup</h3><p>See whether the flag is set up, then paste your numbers to see who is winning.</p></div><a class="arrow" href="./check.html">Check</a></div>
+        <div class="row"><div><h3>Open source and tested</h3><p>The code, unit tests and browser tests are public.</p></div><a class="arrow" href="https://github.com/darshith2527-sketch/planFirst" rel="noopener">GitHub</a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">How Riya used it for NoteNest</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>The question</h3><p>Riya runs NoteNest, a note-taking app. Her pricing page highlights Starter. Would highlighting Pro bring in more upgrades?</p></li>
+        <li><h3>Two lines of setup</h3><p>Her developer pastes the PlanFirst snippet into the pricing page and adds her Flagsmith key. No new server, no login.</p></li>
+        <li><h3>Visitors are split</h3><p>Each visitor quietly sees one version, Starter or Pro highlighted, and keeps seeing the same one. Clicks on “Upgrade” are counted once per person.</p></li>
+        <li><h3>She picks the winner</h3><p>After a few weeks Riya opens Flagsmith, sees which version got more upgrades, and sets it for everyone with one switch.</p></li>
+      </ol>
+    </section>
+
+    <section class="section split" aria-labelledby="int-title">
+      <div>
+        <p class="eyebrow">Integration</p>
+        <h2 id="int-title">Paste one snippet.</h2>
+        <p class="muted">Put it where your pricing cards should appear and add your Flagsmith client key. Prefer your own cards? Use the Flagsmith SDK in React instead.</p>
+        <p><a class="arrow" href="./install.html">Install guide</a></p>
+      </div>
+<pre tabindex="0" aria-label="Snippet code"><code>&lt;div id="pricing"&gt;&lt;/div&gt;
+&lt;script type="module"
+  src="https://darshith2527-sketch.github.io/planFirst/planfirst.js"
+  data-flagsmith-key="THEIR_KEY"&gt;&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="section" aria-labelledby="res-title">
+      <div class="section-head">
+        <h2 id="res-title">Read the results</h2>
+        <p>Flagsmith counts visitors and upgrades for each version. When one is clearly ahead, set it for everyone.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>Example experiment</span><span class="tag sample">Sample data</span></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Results table">
+          <table>
+            <caption class="sr-only">Sample results, not real data</caption>
+            <thead><tr><th scope="col">Version</th><th scope="col" class="num">Visitors</th><th scope="col" class="num">Upgrades</th><th scope="col" class="num">Rate</th></tr></thead>
+            <tbody>
+              <tr><td><code>starter</code></td><td class="num">412</td><td class="num">21</td><td class="num">5.1%</td></tr>
+              <tr><td><code>pro</code></td><td class="num">398</td><td class="num">29</td><td class="num">7.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row"><div><p>Made-up numbers to show the layout. See the live experiment’s figures on the results page.</p></div><a class="arrow" href="./results.html">Results</a></div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <h2 id="final-title">Find out which plan wins.</h2>
+      <p>About 15 minutes with a free Flagsmith account.</p>
+      <div class="cta">
+        <a class="btn primary" href="./install.html">Install</a>
+        <a class="btn" href="./demo.html">See demo</a>
+      </div>
+    </section>
   </main>
 
   <footer>PlanFirst · built with <a href="https://www.flagsmith.com/" rel="noopener">Flagsmith</a> for the WeMakeDevs × Flagsmith hackathon.</footer>
