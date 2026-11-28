@@ -17,3 +17,11 @@
 - `npm start` now builds the bundle and serves `dist/` on port 8081 (previously wrote `config.js`).
 - Default environment is Development; Production requires `PF_ENV=production`.
 - Upgrade clicks are deduplicated per visitor (previously every click was counted).
+
+### Fixed
+- Blocked `localStorage` no longer breaks the widget: it falls back to an untracked Starter.
+- A failed `flushEvents` on `pagehide` is caught instead of becoming an unhandled rejection.
+
+### Security
+- Content-Security-Policy meta tag on all pages (inline script on `results.html` allowed by hash).
+- e2e tests for blocked storage and for CSP violations on each page (6 in total).

@@ -50,3 +50,32 @@ test('falls back to Starter and records nothing when Flagsmith is unreachable', 
   await page.waitForTimeout(1000);
   expect(attempts.filter((u) => /event/i.test(u)).length).toBe(before);
 });
+
+// Blocked storage (e.g. strict privacy settings): reading localStorage throws, so Starter is shown untracked.
+test('falls back to Starter when storage is blocked', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } });
+  });
+  const attempts = [];
+  await page.route(isFlagsmith, (route) => { attempts.push(route.request().url()); return route.abort(); });
+
+  await page.goto('/demo.html');
+  const host = page.locator('#pricing');
+  await expect(host).toHaveAttribute('data-plan', 'starter');
+  await expect(page.locator('#pricing .highlight')).toContainText('Starter');
+  await expect(page.locator('#who')).toContainText('fallback');
+  await page.locator('#pricing button.upgrade').first().click();
+  expect(attempts).toHaveLength(0); // never reached Flagsmith: no exposure, no event
+});
+
+// The CSP meta tags must not block the pages' own scripts or styles.
+for (const path of ['/index.html', '/demo.html', '/results.html']) {
+  test(`no CSP violations on ${path}`, async ({ page }) => {
+    const violations = [];
+    page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) violations.push(m.text()); });
+    await page.route(isFlagsmith, (route) => route.abort());
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect(violations).toEqual([]);
+  });
+}

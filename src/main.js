@@ -6,4 +6,4 @@ const { plan, tracked, userId } = await mountPricing(document.getElementById('pr
   sdk: flagsmith,
   environmentKey: __FLAGSMITH_KEY__,
 });
-document.getElementById('who').textContent = `${userId} · highlighted: ${plan}${tracked ? '' : ' (fallback)'}`;
+document.getElementById('who').textContent = `${userId ?? 'no visitor ID (storage blocked)'} · highlighted: ${plan}${tracked ? '' : ' (fallback)'}`;

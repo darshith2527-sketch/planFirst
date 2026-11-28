@@ -42,14 +42,17 @@ const withTimeout = (promise, ms) =>
  * Mounts the widget into `host`. Resolves to { plan, tracked } where tracked is false
  * when Flagsmith could not be reached (fallback shown, no exposure, so no conversions sent).
  */
-export async function mountPricing(host, { sdk, environmentKey, storage = localStorage, timeoutMs = 3000 }) {
+export async function mountPricing(host, { sdk, environmentKey, storage, timeoutMs = 3000 }) {
   const root = host.shadowRoot ?? host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>${CSS}</style><div class="plans">${PLANS.map(card).join('')}</div><p class="status" role="status"></p>`;
 
-  const userId = visitorId(storage);
   let plan = FALLBACK;
   let tracked = false;
+  let userId = null;
   try {
+    // Reading localStorage throws when the browser blocks storage; treat that like Flagsmith being down.
+    storage ??= window.localStorage;
+    userId = visitorId(storage);
     await withTimeout(sdk.init({ environmentID: environmentKey, enableEvents: true }), timeoutMs);
     await withTimeout(sdk.identify(userId), timeoutMs);
     plan = pickPlan(sdk.getExperimentFlag(FLAG)?.value); // logs the exposure
@@ -60,7 +63,7 @@ export async function mountPricing(host, { sdk, environmentKey, storage = localS
 
   root.querySelector(`.plan[data-plan="${plan}"]`).classList.add('highlight');
   host.dataset.plan = plan;
-  host.dataset.visitor = userId;
+  if (userId) host.dataset.visitor = userId;
 
   const status = root.querySelector('.status');
   const buttons = root.querySelectorAll('button.upgrade');
@@ -76,7 +79,7 @@ export async function mountPricing(host, { sdk, environmentKey, storage = localS
       status.textContent = `Upgraded to ${btn.dataset.plan[0].toUpperCase() + btn.dataset.plan.slice(1)} ✔`;
     });
   }
-  if (tracked) window.addEventListener('pagehide', () => { sdk.flushEvents(); });
+  if (tracked) window.addEventListener('pagehide', () => { Promise.resolve().then(() => sdk.flushEvents()).catch(() => {}); });
 
   return { plan, tracked, userId };
 }
