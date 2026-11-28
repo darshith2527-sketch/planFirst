@@ -1,0 +1,18 @@
+# Changelog
+
+## Unreleased (2026-11-28)
+
+### Added
+- Pricing widget (`src/widget.js`, `src/logic.js`) in a Shadow DOM: Free, Starter and Pro cards, with the Flagsmith-assigned plan highlighted.
+- Exposure logging through `getExperimentFlag('default_plan')`; `plan_upgrade_click` sent once per visitor and flushed on click and `pagehide`.
+- Fallback to Starter with no events when Flagsmith doesn't answer within 3 s.
+- `build.js`: esbuild bundle to `dist/` with the client key injected; `env.js` selects it by `PF_ENV`.
+- Pages: `index.html` (landing), `demo.html` (widget), `results.html` (renders `results.json`, labels Development data).
+- `snapshot.js` to copy Flagsmith experiment results into `results.json`.
+- `simulate.js` for illustrative synthetic traffic; refuses any target but Development.
+- Unit tests (`node:test`) and Playwright e2e tests using system Chrome.
+
+### Changed
+- `npm start` now builds the bundle and serves `dist/` on port 8081 (previously wrote `config.js`).
+- Default environment is Development; Production requires `PF_ENV=production`.
+- Upgrade clicks are deduplicated per visitor (previously every click was counted).

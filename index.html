@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlanFirst</title>
+  <style>
+    body { font-family: system-ui, sans-serif; color: #1a202c; margin: 0; padding: 4rem 1rem; background: #fafafa; line-height: 1.55; }
+    main { max-width: 40rem; margin: 0 auto; }
+    h1 { margin: 0 0 .5rem; font-size: 2.25rem; }
+    .lead { color: #4b5563; font-size: 1.125rem; margin: 0 0 2rem; }
+    .cta { display: flex; gap: .75rem; flex-wrap: wrap; margin: 0 0 2.5rem; }
+    .cta a { padding: .6rem 1.1rem; border-radius: .5rem; text-decoration: none; font-weight: 600; border: 1px solid #d1d5db; color: #1a202c; background: #fff; }
+    .cta a.primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+    ol { padding-left: 1.25rem; }
+    footer { margin-top: 3rem; color: #6b7280; font-size: .875rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PlanFirst</h1>
+    <p class="lead">An A/B test, run with Flagsmith, of which pricing plan to highlight by default. Does highlighting <b>Pro</b> instead of <b>Starter</b> get more people to upgrade?</p>
+    <div class="cta">
+      <a class="primary" href="./demo.html">Try the pricing page</a>
+      <a href="./results.html">See results</a>
+    </div>
+
+    <h2>How it works</h2>
+    <ol>
+      <li>Each visitor gets an anonymous ID, kept in localStorage, and is identified to Flagsmith.</li>
+      <li>The Flagsmith experiment on the <code>default_plan</code> flag puts each visitor in the <code>starter</code> or <code>pro</code> variant, split 50/50.</li>
+      <li>The widget highlights that plan. If Flagsmith can't be reached within 3 s, the page highlights Starter and records no data.</li>
+      <li>A visitor's first upgrade click sends one <code>plan_upgrade_click</code> event. Each visitor is counted at most once.</li>
+    </ol>
+
+    <h2>Data</h2>
+    <p>The results page shows a snapshot taken from the Flagsmith results API, with the environment and time it was taken. The browser only ever holds the public client key.</p>
+
+    <footer>Built for the WeMakeDevs × Flagsmith hackathon.</footer>
+  </main>
+</body>
+</html>

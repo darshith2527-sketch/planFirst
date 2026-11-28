@@ -1,0 +1,20 @@
+{
+  "name": "planfirst",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node build.js && npx --yes http-server -p 8081 -c-1 dist",
+    "simulate": "node simulate.js",
+    "test": "node --test test/logic.test.js",
+    "test:e2e": "node build.js && playwright test"
+  },
+  "dependencies": {
+    "@flagsmith/flagsmith": "^12.4.0",
+    "@flagsmith/nodejs": "^9.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "esbuild": "^0.28.2"
+  }
+}

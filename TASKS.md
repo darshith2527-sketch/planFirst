@@ -1,0 +1,38 @@
+# Tasks
+
+Deadline: hacking ends 29 Nov 20:00 IST; target submission 18:00 IST.
+
+## Done (Track A)
+
+- [x] Flagsmith flag `default_plan` (starter/pro) and event metric `plan_upgrade_click`.
+- [x] Development experiment 1656 running; Production experiment 609 created (not started).
+- [x] Pricing widget with exposure logging, one conversion per visitor, and Starter fallback.
+- [x] esbuild bundle with the client key injected at build time (`PF_ENV` picks the environment).
+- [x] Landing, demo and results pages.
+- [x] Unit tests (5) and Playwright e2e tests (2) passing.
+- [x] `.gitignore` covers `.env*`, `flagsmith.env`, keys, `node_modules/` and `dist/`.
+- [x] README, TASKS, CHANGELOG and production-readiness checklist.
+- [x] `simulate.js` refuses any target but Development (checked: `PF_ENV=production` exits 1 before sending).
+
+## Pending
+
+- [ ] Check `.env.example` lists both `FLAGSMITH_DEV_ENVIRONMENT_KEY=` and `FLAGSMITH_ENVIRONMENT_KEY=` with empty values.
+- [ ] First commit (repo has none yet).
+- [ ] Deploy to GitHub Pages through GitHub Actions; Production client key from a repository secret.
+- [ ] Start Production experiment 609 (needs explicit approval), then refresh `results.json` with `PF_ENV=production node snapshot.js`.
+- [ ] Review prompts / submission write-up.
+
+## Not started (docs listed in the master prompt)
+
+- [ ] `docs/PRODUCT_REQUIREMENTS.md`
+- [ ] `docs/SYSTEM_ARCHITECTURE.md`
+- [ ] `docs/SECURITY.md`
+- [ ] `docs/DATABASE_SCHEMA.md` (likely N/A: no database)
+- [ ] `docs/API_DOCUMENTATION.md` (likely N/A: no backend API)
+- [ ] `docs/DEPLOYMENT.md`
+- [ ] `docs/TESTING_STRATEGY.md`
+
+## Track B (pending, not part of this submission)
+
+Full production maturity: accounts and RBAC, database backups, CI/CD, security scanning, monitoring and alerts, load testing, disaster recovery, privacy/legal, billing, advanced analytics, multi-framework widget integrations.
+Not started; most items don't apply to a static site. CI/CD is the only one planned before the deadline (Phase 8).

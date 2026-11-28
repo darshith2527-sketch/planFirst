@@ -1,0 +1,15 @@
+{
+  "environment": "development",
+  "experiment_id": 1656,
+  "metric_id": 1685,
+  "as_of": "2026-11-28T11:34:25.747907Z",
+  "is_final": false,
+  "srm_p_value": null,
+  "inference": {},
+  "variants": {
+    "control": {
+      "visitors": 2,
+      "converted": 2
+    }
+  }
+}

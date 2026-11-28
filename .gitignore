@@ -1,0 +1,21 @@
+# Secrets and generated config: never commit
+.env
+.env.*
+!.env.example
+flagsmith.env
+*.pem
+*.key
+config.js
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Test and tool output
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+
+# Local Claude Code config
+.claude/

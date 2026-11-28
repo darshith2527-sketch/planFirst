@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlanFirst · Results</title>
+  <style>
+    body { font-family: system-ui, sans-serif; color: #1a202c; margin: 0; padding: 3rem 1rem; background: #fafafa; line-height: 1.5; }
+    main { max-width: 40rem; margin: 0 auto; }
+    nav { color: #6b7280; margin-bottom: 1.5rem; }
+    .badge { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: #fef3c7; color: #92400e; }
+    .badge.production { background: #dcfce7; color: #166534; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin: 1.25rem 0; }
+    th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid #e5e7eb; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .muted { color: #6b7280; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="./">← PlanFirst</a> · <a href="./demo.html">Demo</a></nav>
+    <h1>Results <span id="env" class="badge"></span></h1>
+    <p id="meta" class="muted">Loading snapshot…</p>
+    <table>
+      <thead><tr><th>Variant</th><th class="num">Visitors</th><th class="num">Upgraded</th><th class="num">Rate</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="notes" class="muted"></p>
+    <p class="muted">This is a snapshot taken with <code>node snapshot.js</code> from the Flagsmith experiment results API. Live numbers are on <a href="https://app.flagsmith.com/" rel="noopener">Flagsmith</a> (sign-in needed).</p>
+  </main>
+  <script type="module">
+    const label = { control: 'starter (control)' };
+    const $ = (id) => document.getElementById(id);
+    try {
+      const s = await (await fetch('./results.json', { cache: 'no-store' })).json();
+      $('env').textContent = s.environment;
+      $('env').classList.add(s.environment);
+      $('meta').textContent = `Experiment ${s.experiment_id} · metric ${s.metric_id} · as of ${new Date(s.as_of).toLocaleString()}${s.is_final ? ' · final' : ' · running'}`;
+      const entries = Object.entries(s.variants);
+      $('rows').innerHTML = entries.length
+        ? entries.map(([v, { visitors, converted }]) => `<tr><td>${label[v] ?? v}</td><td class="num">${visitors}</td><td class="num">${converted}</td><td class="num">${visitors ? (100 * converted / visitors).toFixed(1) + '%' : '—'}</td></tr>`).join('')
+        : '<tr><td colspan="4">No visitors recorded yet.</td></tr>';
+      const notes = [];
+      if (s.environment !== 'production') notes.push('Development data: test traffic only, not real visitors.');
+      if (entries.length < 2) notes.push('Some variants have no visitors yet, so there are no rows for them.');
+      if (!Object.keys(s.inference ?? {}).length) notes.push('Flagsmith has not reported significance yet (needs more data).');
+      $('notes').textContent = notes.join(' ');
+    } catch {
+      $('meta').textContent = 'Could not load results.json.';
+    }
+  </script>
+</body>
+</html>
